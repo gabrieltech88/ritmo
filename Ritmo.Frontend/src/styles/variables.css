@@ -1,0 +1,399 @@
+/* ============================================================================
+   RITMO — DESIGN TOKENS
+   Fonte: ritmo-figma-todas-telas.zip (24 SVGs: Login V3, 4 telas V2 e demais V1).
+   Todos os 34 valores hexadecimais originais estão preservados.
+   Uso: importe uma vez no entry point (main.tsx).
+   Tema: <html data-theme="dark"> | "light" | "system" (ou sem atributo).
+   O sistema operacional é seguido quando não há escolha explícita.
+   As cores semânticas são resolvidas na raiz do documento, não em subárvores.
+   Tipografia em rem (referência de 16px); não altere a raiz para 10px.
+   Os nomes semânticos e aliases são decisões de implementação.
+   ============================================================================ */
+
+:root {
+
+  /* Paleta fixa — valores extraídos dos SVGs */
+  --palette-black: #000000;
+  --palette-white: #FFFFFF;
+  --palette-violet-100: #E0D8FF;
+  --palette-violet-200: #B8AAFF;
+  --palette-violet-250: #A897FF;
+  --palette-violet-300: #9C86FF;
+  --palette-violet-400: #7857E7;
+  --palette-violet-500: #6C48E5;
+  --palette-violet-550: #6546E8;
+  --palette-violet-600: #603DDA;
+  --palette-violet-650: #5835C8;
+  --palette-violet-700: #4E32BE;
+  --palette-violet-800: #372087;
+  --palette-dark-950: #0F0F13;
+  --palette-dark-logo: #101014;
+  --palette-dark-900: #111017;
+  --palette-dark-800: #1C1925;
+  --palette-dark-700: #29233D;
+  --palette-dark-600: #35323F;
+  --palette-dark-550: #383444;
+  --palette-dark-400: #777282;
+  --palette-dark-300: #A6A2AF;
+  --palette-dark-100: #F5F4F7;
+  --palette-light-950: #15131C;
+  --palette-light-700: #625E70;
+  --palette-light-650: #686475;
+  --palette-light-500: #827B90;
+  --palette-light-300: #DCD8E8;
+  --palette-light-250: #DCD8E9;
+  --palette-light-200: #EEE9FF;
+  --palette-light-150: #F0EAFF;
+  --palette-light-50: #FAF9FE;
+  --palette-sand-300: #C2B4A0;
+  --palette-sand-700: #82674D;
+
+  /* Marca, gradientes e ações — compartilhados entre os temas */
+  --color-primary: var(--palette-violet-500);
+  --color-primary-mid: var(--palette-violet-600);
+  --color-primary-deep: var(--palette-violet-700);
+  --color-on-primary: var(--palette-white);
+  --color-progress-start: var(--palette-violet-300);
+  --color-progress-end: var(--palette-violet-500);
+  --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-mid) 55%, var(--color-primary-deep) 100%);
+  --gradient-progress: linear-gradient(90deg, var(--color-progress-start), var(--color-progress-end));
+  --gradient-progress-diagonal: linear-gradient(135deg, var(--color-progress-start), var(--color-progress-end));
+  --gradient-primary-border: linear-gradient(180deg, color-mix(in srgb, var(--palette-violet-100) 55%, transparent), color-mix(in srgb, var(--palette-violet-800) 25%, transparent));
+  --shadow-primary: 0 1px 0 0 color-mix(in srgb, var(--palette-violet-700) 7%, transparent), 0 3px 0 1px color-mix(in srgb, var(--palette-violet-700) 4.5%, transparent), 0 5px 0 2px color-mix(in srgb, var(--palette-violet-700) 3.5%, transparent);
+
+  /* Tipografia — famílias e pesos (fontes não são carregadas por este arquivo) */
+  --font-family-heading: "Space Grotesk", sans-serif;
+  --font-family-body: "Inter", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Tamanhos originais (px nos SVGs, rem no CSS) */
+  --font-size-10: 0.625rem;
+  --font-size-11: 0.6875rem;
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
+  --font-size-17: 1.0625rem;
+  --font-size-18: 1.125rem;
+  --font-size-19: 1.1875rem;
+  --font-size-20: 1.25rem;
+  --font-size-21: 1.3125rem;
+  --font-size-22: 1.375rem;
+  --font-size-23: 1.4375rem;
+  --font-size-25: 1.5625rem;
+  --font-size-26: 1.625rem;
+  --font-size-27: 1.6875rem;
+  --font-size-30: 1.875rem;
+  --font-size-31: 1.9375rem;
+  --font-size-32: 2rem;
+  --font-size-33: 2.0625rem;
+  --font-size-34: 2.125rem;
+  --font-size-35: 2.1875rem;
+  --font-size-38: 2.375rem;
+  /* 16px: recomendação para inputs no iOS; não é um tamanho dos SVGs. */
+  --font-size-16: 1rem;
+
+  /* Tipografia semântica — sugestões de uso */
+  --font-size-caption: var(--font-size-11);
+  --font-size-badge: var(--font-size-10);
+  --font-size-small: var(--font-size-12);
+  --font-size-body-sm: var(--font-size-13);
+  --font-size-body: var(--font-size-14);
+  --font-size-label: var(--font-size-13);
+  --font-size-button: var(--font-size-15);
+  --font-size-input: var(--font-size-16);
+  --font-size-section-title: var(--font-size-20);
+  --font-size-screen-title: var(--font-size-32);
+  --font-size-form-title: var(--font-size-22);
+  --font-size-brand: var(--font-size-30);
+  --font-size-display: var(--font-size-38);
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+  --letter-spacing-heading: -0.034375rem;
+  --letter-spacing-display: -0.1125rem;
+  --letter-spacing-label: 0.03125rem;
+  /* Alturas de linha sugeridas; SVGs não especificam line-height CSS. */
+
+  /* Bordas — espessuras e traços extraídos dos SVGs */
+  --stroke-width-0-8: 0.8px;
+  --stroke-width-0-9: 0.9px;
+  --stroke-width-1: 1px;
+  --stroke-width-1-5: 1.5px;
+  --stroke-width-1-65: 1.65px;
+  --stroke-width-1-7: 1.7px;
+  --stroke-width-1-8: 1.8px;
+  --stroke-width-2: 2px;
+  --stroke-width-6: 6px;
+  --border-width: var(--stroke-width-1);
+  --border-width-thin: var(--stroke-width-0-8);
+  --border-width-strong: var(--stroke-width-2);
+  --icon-stroke-width: 1.7;
+  --icon-stroke-width-thin: 1.5;
+  --progress-stroke-width: var(--stroke-width-6);
+
+  /* Raios originais — inclusive geometria interna dos ícones */
+  --radius-0: 0;
+  --radius-1: 1px;
+  --radius-1-5: 1.5px;
+  --radius-2: 2px;
+  --radius-2-4: 2.4px;
+  --radius-2-5: 2.5px;
+  --radius-3: 3px;
+  --radius-7: 7px;
+  --radius-8: 8px;
+  --radius-9: 9px;
+  --radius-10: 10px;
+  --radius-11: 11px;
+  --radius-12: 12px;
+  --radius-12-5: 12.5px;
+  --radius-13: 13px;
+  --radius-14: 14px;
+  --radius-15: 15px;
+  --radius-16: 16px;
+  --radius-18: 18px;
+  --radius-25: 25px;
+  --radius-28: 28px;
+  --radius-none: 0;
+  --radius-xs: var(--radius-7);
+  --radius-sm: var(--radius-10);
+  --radius-md: var(--radius-12);
+  --radius-lg: var(--radius-14);
+  --radius-xl: var(--radius-15);
+  --radius-2xl: var(--radius-18);
+  --radius-sheet: var(--radius-25);
+  --radius-full: 9999px;
+  --radius-input: var(--radius-12);
+  --radius-button: var(--radius-13);
+  --radius-card: var(--radius-14);
+  --radius-badge: var(--radius-11);
+  --radius-nav-active: var(--radius-13);
+
+  /* Dimensões auxiliares — medidas dos designs e safe area para PWA */
+  --layout-reference-width: 390px;
+  --layout-reference-height: 844px;
+  --page-padding: 20px;
+  --auth-padding: 32px;
+  --input-height: 55px;
+  --button-height: 54px;
+  --icon-button-size: 42px;
+  --nav-height: 80px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: var(--palette-light-50);
+  --color-background-top: var(--palette-white);
+  --color-surface-solid: var(--palette-white);
+  --color-surface-selected: var(--palette-light-150);
+  --color-surface-tinted: var(--palette-light-200);
+  --color-text: var(--palette-light-950);
+  --color-text-secondary: var(--palette-light-650);
+  --color-text-secondary-alt: var(--palette-light-700);
+  --color-text-muted: var(--palette-light-500);
+  --color-border: var(--palette-light-300);
+  --color-border-v2: var(--palette-light-300);
+  --color-border-v1: var(--palette-light-250);
+  --color-border-subtle: var(--palette-light-250);
+  --color-accent: var(--palette-violet-600);
+  --color-accent-alt: var(--palette-violet-650);
+  --color-focus: var(--palette-violet-300);
+  --color-logo: var(--palette-dark-logo);
+  --color-ambient: var(--palette-violet-300);
+  --color-ambient-bottom: var(--palette-violet-300);
+  --color-ambient-bottom-v2: var(--palette-violet-300);
+  --color-contour: var(--palette-violet-300);
+  --color-contour-auth: var(--palette-violet-400);
+  --color-status-closed-icon: var(--palette-sand-700);
+  --opacity-surface: 0.83;
+  --opacity-surface-v2: 0.83;
+  --opacity-ambient: 0.34;
+  --opacity-ambient-bottom: 0.16;
+  --opacity-ambient-bottom-v2: 0.16;
+  --opacity-ambient-auth: 0.40;
+  --opacity-ambient-auth-mid: 0.168;
+  --opacity-ambient-auth-bottom: 0.17;
+  --opacity-contour: 0.13;
+  --opacity-contour-v2: 0.13;
+  --opacity-contour-auth: 0.19;
+  --opacity-overlay: 0.38;
+  --opacity-input-auth: 0.84;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: var(--palette-dark-900);
+  --color-background-top: var(--palette-dark-950);
+  --color-surface-solid: var(--palette-dark-800);
+  --color-surface-selected: var(--palette-dark-700);
+  --color-surface-tinted: var(--palette-dark-700);
+  --color-text: var(--palette-dark-100);
+  --color-text-secondary: var(--palette-dark-300);
+  --color-text-secondary-alt: var(--palette-dark-300);
+  --color-text-muted: var(--palette-dark-400);
+  --color-border: var(--palette-dark-550);
+  --color-border-v2: var(--palette-dark-550);
+  --color-border-v1: var(--palette-dark-550);
+  --color-border-subtle: var(--palette-dark-600);
+  --color-accent: var(--palette-violet-200);
+  --color-accent-alt: var(--palette-violet-200);
+  --color-focus: var(--palette-violet-550);
+  --color-logo: var(--palette-white);
+  --color-ambient: var(--palette-violet-550);
+  --color-ambient-bottom: var(--palette-violet-550);
+  --color-ambient-bottom-v2: var(--palette-violet-300);
+  --color-contour: var(--palette-violet-300);
+  --color-contour-auth: var(--palette-violet-250);
+  --color-status-closed-icon: var(--palette-sand-300);
+  --opacity-surface: 0.75;
+  --opacity-surface-v2: 0.75;
+  --opacity-ambient: 0.24;
+  --opacity-ambient-bottom: 0.10;
+  --opacity-ambient-bottom-v2: 0.08;
+  --opacity-ambient-auth: 0.26;
+  --opacity-ambient-auth-mid: 0.109;
+  --opacity-ambient-auth-bottom: 0.10;
+  --opacity-contour: 0.10;
+  --opacity-contour-v2: 0.13;
+  --opacity-contour-auth: 0.12;
+  --opacity-overlay: 0.62;
+  --opacity-input-auth: 0.035;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --color-background: var(--palette-dark-900);
+    --color-background-top: var(--palette-dark-950);
+    --color-surface-solid: var(--palette-dark-800);
+    --color-surface-selected: var(--palette-dark-700);
+    --color-surface-tinted: var(--palette-dark-700);
+    --color-text: var(--palette-dark-100);
+    --color-text-secondary: var(--palette-dark-300);
+    --color-text-secondary-alt: var(--palette-dark-300);
+    --color-text-muted: var(--palette-dark-400);
+    --color-border: var(--palette-dark-550);
+    --color-border-v2: var(--palette-dark-550);
+    --color-border-v1: var(--palette-dark-550);
+    --color-border-subtle: var(--palette-dark-600);
+    --color-accent: var(--palette-violet-200);
+    --color-accent-alt: var(--palette-violet-200);
+    --color-focus: var(--palette-violet-550);
+    --color-logo: var(--palette-white);
+    --color-ambient: var(--palette-violet-550);
+    --color-ambient-bottom: var(--palette-violet-550);
+    --color-ambient-bottom-v2: var(--palette-violet-300);
+    --color-contour: var(--palette-violet-300);
+    --color-contour-auth: var(--palette-violet-250);
+    --color-status-closed-icon: var(--palette-sand-300);
+    --opacity-surface: 0.75;
+    --opacity-surface-v2: 0.75;
+    --opacity-ambient: 0.24;
+    --opacity-ambient-bottom: 0.10;
+    --opacity-ambient-bottom-v2: 0.08;
+    --opacity-ambient-auth: 0.26;
+    --opacity-ambient-auth-mid: 0.109;
+    --opacity-ambient-auth-bottom: 0.10;
+    --opacity-contour: 0.10;
+    --opacity-contour-v2: 0.13;
+    --opacity-contour-auth: 0.12;
+    --opacity-overlay: 0.62;
+    --opacity-input-auth: 0.035;
+  }
+}
+
+/* Tokens compostos: use estes nomes nos componentes, não a paleta fixa.
+   As porcentagens preservam a transparência sem tornar o texto translúcido. */
+:root {
+  --color-surface: color-mix(in srgb, var(--color-surface-solid) calc(var(--opacity-surface) * 100%), transparent);
+  --color-surface-v2: color-mix(in srgb, var(--color-surface-solid) calc(var(--opacity-surface-v2) * 100%), transparent);
+  --color-surface-strong: color-mix(in srgb, var(--color-surface-solid) 90%, transparent);
+  --color-input-background: var(--color-surface);
+  --color-input-auth-background: color-mix(in srgb, var(--palette-white) calc(var(--opacity-input-auth) * 100%), transparent);
+  --color-input-placeholder: var(--color-text-secondary);
+  --color-input-auth-placeholder: var(--color-text-secondary-alt);
+  --color-link-auth: var(--color-accent-alt);
+  --border-auth: var(--border-width) solid var(--color-border-v1);
+  --color-divider: var(--color-border);
+  --color-icon: var(--color-text-secondary);
+  --color-icon-active: var(--color-accent);
+  --color-link: var(--color-accent);
+  --color-nav-background: var(--color-background);
+  --color-nav-border: var(--color-border-v2);
+  --color-nav-active-background: var(--color-surface-selected);
+  --color-nav-active-icon: var(--color-accent);
+  --color-nav-inactive-icon: var(--color-text-secondary);
+  --color-progress-track: var(--color-border);
+  --color-status-todo-text: var(--color-text-secondary);
+  --color-status-todo-background: var(--color-surface-strong);
+  --color-status-todo-border: var(--color-border);
+  --color-status-completed-text: var(--color-accent);
+  --color-status-completed-background: color-mix(in srgb, var(--color-surface-selected) 90%, transparent);
+  --color-status-completed-border: var(--color-accent);
+  --color-status-closed-text: var(--color-text-secondary);
+  --color-status-closed-background: var(--color-surface-strong);
+  --color-status-closed-border: var(--color-border);
+  --color-overlay: color-mix(in srgb, var(--palette-black) calc(var(--opacity-overlay) * 100%), transparent);
+  --gradient-background-base: linear-gradient(180deg, var(--color-background-top), var(--color-background));
+  --gradient-ambient-top: radial-gradient(circle 340px at 100% 0%, color-mix(in srgb, var(--color-ambient) calc(var(--opacity-ambient) * 100%), transparent), transparent);
+  --gradient-ambient-bottom: radial-gradient(circle 280px at 0% 100%, color-mix(in srgb, var(--color-ambient-bottom) calc(var(--opacity-ambient-bottom) * 100%), transparent), transparent);
+  --gradient-ambient-bottom-v2: radial-gradient(circle 280px at 0% 100%, color-mix(in srgb, var(--color-ambient-bottom-v2) calc(var(--opacity-ambient-bottom-v2) * 100%), transparent), transparent);
+  --gradient-background: var(--gradient-ambient-top), var(--gradient-ambient-bottom-v2), var(--gradient-background-base);
+  --gradient-background-v1: var(--gradient-ambient-top), var(--gradient-ambient-bottom), var(--gradient-background-base);
+  --gradient-auth-top: radial-gradient(ellipse 350px 315px at 100% 24px, color-mix(in srgb, var(--color-ambient) calc(var(--opacity-ambient-auth) * 100%), transparent) 0%, color-mix(in srgb, var(--color-ambient) calc(var(--opacity-ambient-auth-mid) * 100%), transparent) 50%, transparent 100%);
+  --gradient-auth-bottom: radial-gradient(circle 320px at 0% 100%, color-mix(in srgb, var(--color-ambient-bottom) calc(var(--opacity-ambient-auth-bottom) * 100%), transparent), transparent);
+  --gradient-background-auth: var(--gradient-auth-top), var(--gradient-auth-bottom), var(--gradient-background-base);
+  --gradient-card-highlight: linear-gradient(135deg, color-mix(in srgb, var(--color-surface-tinted) 90%, transparent), color-mix(in srgb, var(--color-surface-solid) 58%, transparent));
+  --border-default: var(--border-width) solid var(--color-border);
+  --border-default-v2: var(--border-width) solid var(--color-border-v2);
+  --border-selected: var(--border-width) solid var(--color-accent);
+  --border-focus: var(--border-width-strong) solid var(--color-focus);
+
+  /* Opacidades originais adicionais para reproduzir detalhes específicos. */
+  --opacity-0: 0;
+  --opacity-0-035: 0.035;
+  --opacity-0-045: 0.045;
+  --opacity-0-06: 0.06;
+  --opacity-0-07: 0.07;
+  --opacity-0-08: 0.08;
+  --opacity-0-095: 0.095;
+  --opacity-0-1: 0.1;
+  --opacity-0-109: 0.109;
+  --opacity-0-12: 0.12;
+  --opacity-0-13: 0.13;
+  --opacity-0-16: 0.16;
+  --opacity-0-168: 0.168;
+  --opacity-0-17: 0.17;
+  --opacity-0-19: 0.19;
+  --opacity-0-24: 0.24;
+  --opacity-0-25: 0.25;
+  --opacity-0-26: 0.26;
+  --opacity-0-33: 0.33;
+  --opacity-0-34: 0.34;
+  --opacity-0-38: 0.38;
+  --opacity-0-4: 0.4;
+  --opacity-0-5: 0.5;
+  --opacity-0-55: 0.55;
+  --opacity-0-56: 0.56;
+  --opacity-0-58: 0.58;
+  --opacity-0-6: 0.6;
+  --opacity-0-62: 0.62;
+  --opacity-0-64: 0.64;
+  --opacity-0-65: 0.65;
+  --opacity-0-7: 0.7;
+  --opacity-0-72: 0.72;
+  --opacity-0-73: 0.73;
+  --opacity-0-75: 0.75;
+  --opacity-0-83: 0.83;
+  --opacity-0-84: 0.84;
+  --opacity-0-85: 0.85;
+  --opacity-0-9: 0.9;
+  --opacity-0-96: 0.96;
+  --opacity-0-98: 0.98;
+  --opacity-1: 1;
+}

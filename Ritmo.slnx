@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Ritmo.Api/Ritmo.Api.csproj" />
+  <Project Path="Ritmo.Tests/Ritmo.Tests.csproj" />
+</Solution>
