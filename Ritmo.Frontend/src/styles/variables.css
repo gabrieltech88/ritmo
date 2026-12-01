@@ -318,6 +318,7 @@
   --color-input-placeholder: var(--color-text-secondary);
   --color-input-auth-placeholder: var(--color-text-secondary-alt);
   --color-link-auth: var(--color-accent-alt);
+  --color-form-error: var(--color-text);
   --border-auth: var(--border-width) solid var(--color-border-v1);
   --color-divider: var(--color-border);
   --color-icon: var(--color-text-secondary);
@@ -396,4 +397,10 @@
   --opacity-0-96: 0.96;
   --opacity-0-98: 0.98;
   --opacity-1: 1;
+}
+
+@supports (color: light-dark(black, white)) {
+  :root {
+    --color-form-error: light-dark(#9f2639, #ffa5ad);
+  }
 }

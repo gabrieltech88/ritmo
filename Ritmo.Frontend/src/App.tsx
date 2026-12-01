@@ -1,11 +1,14 @@
 import { BrowserRouter, Route, Routes } from "react-router"
 import Home from "@/pages/Home/Home"
+import AuthPage from "@/pages/Auth/AuthPage"
 import AppLayout from "./components/AppLayout/AppLayout"
 
 export default function App() {
     return (
         <BrowserRouter>
             <Routes>
+                <Route path="/login" element={<AuthPage key="login" mode="login" />} />
+                <Route path="/cadastro" element={<AuthPage key="signup" mode="signup" />} />
                 <Route path="/" element={<AppLayout />}>
                     <Route index element={<Home />} />
                 </Route>
