@@ -1,0 +1,26 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 400 180"
+    fill="none"
+>
+    <path
+        d="M 35 100 Q 230 -25 430 10"
+        stroke="#8B5CF6"
+        stroke-opacity="0.16"
+        stroke-width="0.8"
+    />
+
+    <path
+        d="M 65 100 Q 230 -15 430 18"
+        stroke="#8B5CF6"
+        stroke-opacity="0.12"
+        stroke-width="0.8"
+    />
+
+    <path
+        d="M 100 100 Q 250 -10 430 28"
+        stroke="#8B5CF6"
+        stroke-opacity="0.08"
+        stroke-width="0.8"
+    />
+</svg>

@@ -1,0 +1,28 @@
+.card {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.25rem, 2vw, 0.5rem);
+    min-width: 0;
+    min-height: 3.875rem;
+    padding: 0.5rem clamp(0.375rem, 2.5vw, 0.75rem);
+    border: var(--border-default);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-accent);
+    text-align: start;
+    cursor: pointer;
+}
+
+.card svg { display: block; }
+
+.info {
+    display: grid;
+    gap: 0.25rem;
+    overflow-wrap: anywhere;
+    color: var(--color-text);
+    font-size: var(--font-size-small);
+}
+
+.info small { color: var(--color-text-secondary); }
+
+.info strong { font-weight: 700; }
