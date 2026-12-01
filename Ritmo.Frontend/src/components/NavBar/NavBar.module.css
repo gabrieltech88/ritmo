@@ -1,57 +1,41 @@
 .navbar {
-    display: flex;
-    height: var(--nav-height);
-    width: 100%;
-    justify-content: space-around;
     position: fixed;
-    bottom: 0;
-    left: 0;
-    align-items: center;
-    background-color: var(--color-nav-background);
+    inset: auto 0 0;
+    z-index: 2;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--color-nav-background);
     border-top: var(--border-width-thin) solid var(--color-nav-border);
+}
+
+.items {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    max-width: 46rem;
+    min-height: var(--nav-height);
+    margin-inline: auto;
 }
 
 .navbarItem {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.125rem;
+    display: grid;
+    place-items: center;
+    min-width: 3.25rem;
+    min-height: 2.75rem;
     border-radius: var(--radius-nav-active);
-    color: var(--color-text-secondary);
+    color: var(--color-nav-inactive-icon);
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.icon {
-    color: var(--color-text-secondary);;
-}
-
-.selected {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.125rem;
-    border-radius: var(--radius-nav-active);
-    background-color: var(--color-nav-active-background);
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.selected .icon {
-    color: var(--color-nav-active-icon);
-}
-
+.navbarItem:focus-visible { outline: var(--border-focus); }
+.selected { background: var(--color-nav-active-background); color: var(--color-nav-active-icon); }
 
 .selected::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 14px;
+    inset: auto auto 0;
+    width: 0.875rem;
     height: 3px;
     border-radius: var(--radius-full);
-    background-color: var(--color-nav-active-icon);
+    background: currentColor;
 }

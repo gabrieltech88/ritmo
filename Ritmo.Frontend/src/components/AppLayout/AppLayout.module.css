@@ -1,0 +1,5 @@
+.appLayout {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + var(--border-width-thin));
+}

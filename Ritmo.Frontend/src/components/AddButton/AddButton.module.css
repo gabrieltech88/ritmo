@@ -1,0 +1,11 @@
+.addButton {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: var(--radius-button);
+    border: 0;
+    color: var(--color-on-primary);
+    background: var(--gradient-primary);
+    cursor: pointer;
+}
