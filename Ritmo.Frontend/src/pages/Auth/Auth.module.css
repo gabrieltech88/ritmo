@@ -1,0 +1,133 @@
+.page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--gradient-background-auth);
+    line-height: 1.45;
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto auto;
+    z-index: -1;
+    width: min(45vw, 12rem);
+    aspect-ratio: 1;
+    background: repeating-radial-gradient(circle at 100% 0%, transparent 0 1.2rem,
+        var(--color-contour-auth) 1.2rem calc(1.2rem + var(--border-width)));
+    opacity: var(--opacity-contour-auth);
+    mask-image: radial-gradient(circle at 100% 0%, black 38%, transparent 76%);
+    pointer-events: none;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 28rem);
+    min-height: inherit;
+    margin-inline: auto;
+    padding: calc(env(safe-area-inset-top) + clamp(2rem, 6vh, 4.5rem))
+        max(clamp(1.25rem, 8vw, 2rem), env(safe-area-inset-right))
+        calc(env(safe-area-inset-bottom) + 1.5rem)
+        max(clamp(1.25rem, 8vw, 2rem), env(safe-area-inset-left));
+}
+
+.brand {
+    width: 8.2rem;
+    aspect-ratio: 131 / 32;
+    background: var(--color-logo);
+    mask: url("./ritmo-wordmark.svg") center / contain no-repeat;
+}
+
+.intro { margin-block: clamp(2rem, 6vh, 4rem) clamp(1.75rem, 4vh, 3rem); }
+.intro h1, .panel h2 { font-family: var(--font-family-heading); line-height: 1.15; }
+.intro h1 { font-size: var(--font-size-display); letter-spacing: -0.025em; }
+.intro p { margin-top: 0.65rem; }
+.intro p, .switchPage, .footer, .feedback { color: var(--color-text-secondary); }
+.intro p, .switchPage, .feedback { font-size: var(--font-size-body); }
+
+.content[data-mode="signup"] .intro { margin-block: 1.75rem 1.5rem; }
+.content[data-mode="signup"] .intro h1 { font-size: var(--font-size-35); font-weight: 700; }
+.panel h2 { font-size: var(--font-size-form-title); font-weight: 700; margin-bottom: 1rem; }
+.fields { display: grid; gap: 0.875rem; min-width: 0; }
+.field { display: grid; gap: 0.4rem; font-size: var(--font-size-label); }
+.inputWrap { position: relative; }
+
+.field input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.65rem 0.9rem;
+    border: var(--border-auth);
+    border-radius: var(--radius-input);
+    background: var(--color-input-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--font-size-input);
+    scroll-margin-block: 1rem;
+}
+
+.field input::placeholder { color: var(--color-input-auth-placeholder); opacity: 1; }
+.field input.password { padding-inline-end: 3rem; }
+.field input[aria-invalid="true"] { border-color: var(--color-form-error); }
+
+.page button { font-family: inherit; font-size: inherit; cursor: pointer; }
+.page button:disabled { cursor: wait; opacity: 0.72; }
+.page :focus-visible { outline: var(--border-focus); outline-offset: 2px; }
+
+.reveal {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    border: 0;
+    border-radius: var(--radius-input);
+    background: transparent;
+    color: var(--color-icon);
+}
+
+.recovery {
+    justify-self: end;
+    min-height: 2.75rem;
+    padding: 0 0.125rem;
+    margin-block: -0.6rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-link-auth);
+    font-size: var(--font-size-body-sm);
+}
+
+.primary, .google {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3.125rem;
+    padding: 0.65rem 2.25rem;
+    border-radius: var(--radius-button);
+    font-weight: 600;
+}
+
+.primary {
+    border: var(--border-width) solid transparent;
+    background: var(--gradient-primary) padding-box, var(--gradient-primary-border) border-box;
+    color: var(--color-on-primary);
+    box-shadow: var(--shadow-primary);
+}
+
+.primary svg { position: absolute; inset-inline-end: 0.9rem; }
+.google { border: var(--border-auth); background: var(--color-surface); color: var(--color-text); padding-inline: 0.75rem; }
+.google svg { flex: none; }
+.error { color: var(--color-form-error); }
+.feedback p { margin-top: 0.75rem; }
+.switchPage { text-align: center; margin-block: 1.25rem 1.5rem; }
+.page a { color: var(--color-link-auth); font-weight: 700; text-underline-offset: 0.18em; }
+.footer { margin-top: auto; padding-top: 0.75rem; text-align: center; border-top: var(--border-auth); font-size: var(--font-size-small); }
+.footer p + p { margin-top: 0.4rem; text-transform: uppercase; font-size: var(--font-size-caption); }
+
+@media (max-height: 740px) {
+    .content { padding-top: calc(env(safe-area-inset-top) + 1.5rem); }
+    .intro { margin-block: 1.5rem; }
+}
