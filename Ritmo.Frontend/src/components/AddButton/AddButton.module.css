@@ -9,3 +9,9 @@
     background: var(--gradient-primary);
     cursor: pointer;
 }
+
+.secondary {
+    background: var(--color-surface);
+    border: var(--border-default);
+    color: var(--color-accent);
+}
