@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router"
 import Home from "@/pages/Home/Home"
+import Categories from "@/pages/Categories/Categories"
 import AuthPage from "@/pages/Auth/AuthPage"
 import AppLayout from "./components/AppLayout/AppLayout"
 
@@ -11,6 +12,10 @@ export default function App() {
                 <Route path="/cadastro" element={<AuthPage key="signup" mode="signup" />} />
                 <Route path="/" element={<AppLayout />}>
                     <Route index element={<Home />} />
+                    <Route path="categorias" element={<Categories />}>
+                        <Route index element={null} />
+                        <Route path=":categoryId" element={null} />
+                    </Route>
                 </Route>
             </Routes>
         </BrowserRouter>

@@ -6,7 +6,6 @@ import { AiOutlineUser } from "react-icons/ai"
 import styles from "./NavBar.module.css"
 
 const pendingItems = [
-    { label: "Categorias", Icon: RiStackLine },
     { label: "Histórico", Icon: MdOutlineWatchLater },
     { label: "Perfil", Icon: AiOutlineUser },
 ]
@@ -18,6 +17,10 @@ export default function NavBar() {
                 <NavLink to="/" end aria-label="Hoje"
                     className={({ isActive }) => `${styles.navbarItem} ${isActive ? styles.selected : ""}`}>
                     <GoHome size={24} aria-hidden="true" />
+                </NavLink>
+                <NavLink to="/categorias" aria-label="Categorias"
+                    className={({ isActive }) => `${styles.navbarItem} ${isActive ? styles.selected : ""}`}>
+                    <RiStackLine size={24} aria-hidden="true" />
                 </NavLink>
                 {pendingItems.map(({ label, Icon }) => (
                     <span key={label} role="link" aria-disabled="true" aria-label={label} className={styles.navbarItem}>
