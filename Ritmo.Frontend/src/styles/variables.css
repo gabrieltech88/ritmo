@@ -336,6 +336,8 @@
   --color-status-completed-text: var(--color-accent);
   --color-status-completed-background: color-mix(in srgb, var(--color-surface-selected) 90%, transparent);
   --color-status-completed-border: var(--color-accent);
+  --color-search-completed: var(--color-status-completed-text);
+  --color-search-completed-background: color-mix(in srgb, var(--color-search-completed) 12%, transparent);
   --color-status-closed-text: var(--color-text-secondary);
   --color-status-closed-background: var(--color-surface-strong);
   --color-status-closed-border: var(--color-border);
@@ -402,5 +404,6 @@
 @supports (color: light-dark(black, white)) {
   :root {
     --color-form-error: light-dark(#9f2639, #ffa5ad);
+    --color-search-completed: light-dark(#217351, #79d6a6);
   }
 }
