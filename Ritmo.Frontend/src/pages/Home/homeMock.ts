@@ -1,3 +1,5 @@
+import type { Recurrence } from "./taskSchedule"
+
 export const categories = [
     { id: "work", name: "Trabalho" },
     { id: "study", name: "Estudos" },
@@ -12,6 +14,9 @@ export interface HomeTask {
     title: string
     category: CategoryId
     status: TaskStatus
+    date?: string
+    recurrence?: Recurrence | null
+    notes?: string
 }
 
 export const statusLabels: Record<TaskStatus, string> = {
@@ -19,6 +24,8 @@ export const statusLabels: Record<TaskStatus, string> = {
     completed: "Concluída",
     closed: "Encerrada",
 }
+
+export const mockRecentSearches = ["Estudos", "Revisar anotações", "Trabalho"]
 
 export function loadHomeTasks(): HomeTask[] {
     return [

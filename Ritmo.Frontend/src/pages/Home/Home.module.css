@@ -10,10 +10,10 @@
     line-height: 1.4;
 }
 
-.homePage button { font-family: inherit; }
+.homePage h1:focus { outline: none; }
+.homePage button, .dialog button { font-family: inherit; }
 .homePage button:focus-visible,
-.homePage input:focus-visible,
-.homePage select:focus-visible {
+.dialog button:focus-visible {
     outline: var(--border-focus);
     outline-offset: 2px;
 }
@@ -173,7 +173,7 @@
 }
 
 .empty { padding: 0.75rem; font-size: var(--font-size-body); }
-.input, .primary {
+.primary {
     width: 100%;
     min-height: 2.75rem;
     padding: 0.65rem 0.75rem;
@@ -198,8 +198,7 @@
 
 .dialog::backdrop { background: var(--color-overlay); }
 .dialogHeader h2 { font-size: var(--font-size-form-title); }
-.form, .form label, .breakdown { display: grid; gap: 0.75rem; }
-.form label { gap: 0.25rem; }
+.form, .breakdown { display: grid; gap: 0.75rem; }
 .breakdown li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem; }
 .breakdown span { color: var(--color-text-secondary); }
 .primary { background: var(--gradient-primary); color: var(--color-on-primary); cursor: pointer; }
@@ -214,4 +213,4 @@
 .groups > section {
     scroll-margin-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
 }
-.groups > section[hidden] { display: none; }
+.taskNotes { white-space: pre-wrap; }

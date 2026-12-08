@@ -10,7 +10,11 @@ export default function App() {
                 <Route path="/login" element={<AuthPage key="login" mode="login" />} />
                 <Route path="/cadastro" element={<AuthPage key="signup" mode="signup" />} />
                 <Route path="/" element={<AppLayout />}>
-                    <Route index element={<Home />} />
+                    <Route element={<Home />}>
+                        <Route index element={null} />
+                        <Route path="pesquisar" element={null} />
+                        <Route path="tarefas/nova" element={null} />
+                    </Route>
                 </Route>
             </Routes>
         </BrowserRouter>
