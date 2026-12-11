@@ -12,7 +12,6 @@ namespace Ritmo.Tests.Unit.Infrastructure;
 public class IdentityServiceTests
 {
     private static readonly RegisterUserRequest Request = new(
-        Username: "RitmoUser",
         Email: "user@example.com",
         Password: "Password123!",
         Name: "Test User");
@@ -34,13 +33,17 @@ public class IdentityServiceTests
         // Arrange
         var expectedId = Guid.NewGuid();
         User? createdUser = null;
-        _userManager.Setup(manager => manager.CreateAsync(It.IsAny<User>(), Request.Password))
+
+        _userManager
+            .Setup(manager => manager.CreateAsync(
+                It.IsAny<User>(), Request.Password))
             .Callback<User, string>((user, _) =>
             {
                 user.Id = expectedId;
                 createdUser = user;
             })
             .ReturnsAsync(IdentityResult.Success);
+
         var service = new IdentityService(_userManager.Object);
 
         // Act
@@ -49,10 +52,14 @@ public class IdentityServiceTests
         // Assert
         Assert.Equal(expectedId, id);
         Assert.NotNull(createdUser);
-        Assert.Equal(Request.Username, createdUser.UserName);
+        Assert.Equal(Request.Email, createdUser.UserName);
         Assert.Equal(Request.Email, createdUser.Email);
         Assert.Equal(Request.Name, createdUser.Name);
-        _userManager.Verify(manager => manager.CreateAsync(createdUser, Request.Password), Times.Once);
+
+        _userManager.Verify(
+            manager => manager.CreateAsync(
+                createdUser, Request.Password),
+            Times.Once);
     }
 
     [Fact]
@@ -62,25 +69,36 @@ public class IdentityServiceTests
         var service = new IdentityService(_userManager.Object);
 
         // Act
-        await Assert.ThrowsAsync<ArgumentNullException>("request", () => service.RegisterUserAsync(null!));
+        await Assert.ThrowsAsync<ArgumentNullException>(
+            "request",
+            () => service.RegisterUserAsync(null!));
 
         // Assert
-        _userManager.Verify(manager => manager.CreateAsync(It.IsAny<User>(), It.IsAny<string>()), Times.Never);
+        _userManager.Verify(
+            manager => manager.CreateAsync(
+                It.IsAny<User>(),
+                It.IsAny<string>()),
+            Times.Never);
     }
 
     [Theory]
     [InlineData(nameof(IdentityErrorDescriber.DuplicateEmail))]
     [InlineData(nameof(IdentityErrorDescriber.DuplicateUserName))]
-    public async Task RegisterUserAsync_DeveLancarConflictException_QuandoIdentityIndicarDuplicidade(string errorCode)
+    public async Task RegisterUserAsync_DeveLancarConflictException_QuandoIdentityIndicarDuplicidade(
+        string errorCode)
     {
         // Arrange
-        var service = SetupIdentityFailure(new IdentityError { Code = errorCode });
+        var service = SetupIdentityFailure(
+            new IdentityError { Code = errorCode });
 
         // Act
-        var exception = await Assert.ThrowsAsync<ConflictException>(() => service.RegisterUserAsync(Request));
+        var exception = await Assert.ThrowsAsync<ConflictException>(
+            () => service.RegisterUserAsync(Request));
 
         // Assert
-        Assert.Equal("Email or username is unavailable.", exception.Message);
+        Assert.Equal(
+            "Email or username is unavailable.",
+            exception.Message);
     }
 
     [Theory]
@@ -92,16 +110,21 @@ public class IdentityServiceTests
     [InlineData(nameof(IdentityErrorDescriber.PasswordRequiresLower))]
     [InlineData(nameof(IdentityErrorDescriber.PasswordRequiresNonAlphanumeric))]
     [InlineData(nameof(IdentityErrorDescriber.PasswordRequiresUniqueChars))]
-    public async Task RegisterUserAsync_DeveLancarValidationException_QuandoIdentityIndicarDadosInvalidos(string errorCode)
+    public async Task RegisterUserAsync_DeveLancarValidationException_QuandoIdentityIndicarDadosInvalidos(
+        string errorCode)
     {
         // Arrange
-        var service = SetupIdentityFailure(new IdentityError { Code = errorCode });
+        var service = SetupIdentityFailure(
+            new IdentityError { Code = errorCode });
 
         // Act
-        var exception = await Assert.ThrowsAsync<ValidationException>(() => service.RegisterUserAsync(Request));
+        var exception = await Assert.ThrowsAsync<ValidationException>(
+            () => service.RegisterUserAsync(Request));
 
         // Assert
-        Assert.Equal("The registration data does not meet the requirements.", exception.Message);
+        Assert.Equal(
+            "The registration data does not meet the requirements.",
+            exception.Message);
     }
 
     [Fact]
@@ -110,10 +133,14 @@ public class IdentityServiceTests
         // Arrange
         var errors = new IdentityErrorDescriber();
         var unknownError = errors.DefaultError();
-        var service = SetupIdentityFailure(errors.InvalidEmail(Request.Email), unknownError);
+
+        var service = SetupIdentityFailure(
+            errors.InvalidEmail(Request.Email),
+            unknownError);
 
         // Act
-        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => service.RegisterUserAsync(Request));
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => service.RegisterUserAsync(Request));
 
         // Assert
         Assert.Contains(unknownError.Code, exception.Message);
@@ -123,21 +150,30 @@ public class IdentityServiceTests
     public async Task RegisterUserAsync_DevePropagarExcecaoInesperada_QuandoUserManagerFalhar()
     {
         // Arrange
-        var expectedException = new TimeoutException("User store timed out.");
-        _userManager.Setup(manager => manager.CreateAsync(It.IsAny<User>(), Request.Password))
+        var expectedException = new TimeoutException(
+            "User store timed out.");
+
+        _userManager
+            .Setup(manager => manager.CreateAsync(
+                It.IsAny<User>(), Request.Password))
             .ThrowsAsync(expectedException);
+
         var service = new IdentityService(_userManager.Object);
 
         // Act
-        var exception = await Assert.ThrowsAsync<TimeoutException>(() => service.RegisterUserAsync(Request));
+        var exception = await Assert.ThrowsAsync<TimeoutException>(
+            () => service.RegisterUserAsync(Request));
 
         // Assert
         Assert.Same(expectedException, exception);
     }
 
-    private IdentityService SetupIdentityFailure(params IdentityError[] errors)
+    private IdentityService SetupIdentityFailure(
+        params IdentityError[] errors)
     {
-        _userManager.Setup(manager => manager.CreateAsync(It.IsAny<User>(), Request.Password))
+        _userManager
+            .Setup(manager => manager.CreateAsync(
+                It.IsAny<User>(), Request.Password))
             .ReturnsAsync(IdentityResult.Failed(errors));
 
         return new IdentityService(_userManager.Object);

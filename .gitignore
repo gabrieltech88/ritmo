@@ -77,6 +77,7 @@ BenchmarkDotNet.Artifacts/
 appsettings.Local.json
 appsettings.*.Local.json
 appsettings.Secrets.json
+appsettings.Development.json
 secrets.json
 
 *.pfx

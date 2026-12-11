@@ -16,9 +16,6 @@ public class RegisterUserHandler(IIdentityService identityService) : IHandler<Re
         if (string.IsNullOrWhiteSpace(request.Name))
             throw new ValidationException("Name is required.");
 
-        if (string.IsNullOrWhiteSpace(request.Username))
-            throw new ValidationException("Username is required.");
-
         if (string.IsNullOrWhiteSpace(request.Email))
             throw new ValidationException("Email is required.");
 

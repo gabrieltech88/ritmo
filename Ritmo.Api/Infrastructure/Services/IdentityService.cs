@@ -14,7 +14,7 @@ public class IdentityService(UserManager<User> userManager) : IIdentityService
         ArgumentNullException.ThrowIfNull(request);
         var user = new User
         {
-            UserName = request.Username,
+            UserName = request.Email,
             Email = request.Email,
             Name = request.Name
         };
@@ -37,7 +37,7 @@ public class IdentityService(UserManager<User> userManager) : IIdentityService
             "DuplicateEmail" or "DuplicateUserName"))
         {
             throw new ConflictException(
-                "Email or username is unavailable.");
+                "Email is unavailable.");
         }
 
         if (errors.All(e => e.Code is
